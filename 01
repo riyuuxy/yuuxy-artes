@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuuxy Arts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset básico */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: #fff;
+      color: #111;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    a { text-decoration:none; color:inherit; }
+    /* Header */
+    header {
+      position: fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1rem 2rem;
+      background-color:#fff;
+      border-bottom:1px solid #111;
+      z-index:1000;
+    }
+    header h1 {
+      font-family:'Playfair Display', serif;
+      font-size:1.8rem;
+    }
+    nav a {
+      margin-left:1.5rem;
+      font-weight:500;
+      transition: color 0.3s;
+    }
+    nav a:hover { color:#ff6600; }
+    .toggle-theme {
+      cursor:pointer;
+      font-size:1rem;
+      padding:0.3rem 0.6rem;
+      border:1px solid #111;
+      border-radius:4px;
+      transition: all 0.3s;
+    }
+    .toggle-theme:hover { background:#111; color:#fff; }
+
+    /* Sections */
+    section {
+      padding:6rem 2rem 4rem 2rem;
+      max-width:1000px;
+      margin:0 auto;
+      scroll-margin-top:80px;
+    }
+    section h2 {
+      font-family:'Playfair Display', serif;
+      font-size:2rem;
+      text-align:center;
+      margin-bottom:2rem;
+      position:relative;
+    }
+    section h2::after {
+      content:'∴';
+      display:block;
+      font-size:1.5rem;
+      color:#ff6600;
+      margin:0.5rem auto 0;
+    }
+
+    /* Hero */
+    .hero {
+      text-align:center;
+      padding:10rem 2rem 6rem 2rem;
+    }
+    .hero h2 {
+      font-size:2.5rem;
+      margin-bottom:1rem;
+    }
+    .hero p {
+      font-size:1.2rem;
+      color:#555;
+    }
+
+    /* Blog */
+    .posts { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; }
+    .post-card {
+      border:1px solid #111;
+      padding:1.5rem;
+      border-radius:8px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      background:transparent;
+      cursor:pointer;
+    }
+    .post-card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 5px 20px rgba(255,102,0,0.3);
+    }
+    .post-card h3 { margin-bottom:0.8rem; font-size:1.2rem; }
+
+    /* Gallery */
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+    .gallery img {
+      width:100%;
+      border-radius:6px;
+      cursor:pointer;
+      transition:transform 0.3s;
+    }
+    .gallery img:hover { transform:scale(1.05); }
+
+    /* Lightbox */
+    .lightbox {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.9);
+      display:none;
+      justify-content:center; align-items:center;
+      z-index:2000;
+    }
+    .lightbox img { max-width:90%; max-height:90%; border-radius:8px; }
+
+    /* Footer */
+    footer { text-align:center; padding:2rem; border-top:1px solid #111; color:#555; }
+
+    /* Dark Mode */
+    body.dark-mode { background:#111; color:#eee; }
+    body.dark-mode header { background:#111; border-bottom:1px solid #eee; }
+    body.dark-mode .post-card { border:1px solid #eee; }
+    body.dark-mode .post-card:hover { box-shadow:0 5px 20px rgba(255,102,0,0.3); }
+    body.dark-mode footer { border-top:1px solid #eee; color:#aaa; }
+
+    /* Responsive */
+    @media (max-width:768px) {
+      header { flex-direction:column; }
+      nav { margin-top:0.5rem; }
+      .hero { padding:8rem 2rem 4rem 2rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Yuuxy Arts</h1>
+    <nav>
+      <a href="#blog">Blog</a>
+      <a href="#gallery">Galeria</a>
+      <a href="#about">Sobre</a>
+      <a href="#contact">Contato</a>
+      <span class="toggle-theme" onclick="toggleTheme()">🌗</span>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Entre páginas, pincéis e pensamentos</h2>
+    <p>Explorando literatura, mangás, pinturas e filosofia de forma minimalista e conceitual.</p>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog">
+    <h2>Blog</h2>
+    <div class="posts">
+      <div class="post-card" onclick="alert('Abrir post sobre Dostoiévski')">
+        <h3>Dostoiévski e o Niilismo</h3>
+        <p>Reflexões sobre moralidade e o abismo da mente.</p>
+      </div>
+      <div class="post-card" onclick="alert('Abrir post sobre Rublev')">
+        <h3>Pinturas de Rublev</h3>
+        <p>Espiritualidade e cores nos ícones clássicos russos.</p>
+      </div>
+      <div class="post-card" onclick="alert('Abrir post sobre Mangás Filosóficos')">
+        <h3>Mangás Filosóficos</h3>
+        <p>Narrativas profundas em traços e filosofia contemporânea.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Galeria</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?fit=crop&w=400&q=80" alt="Arte 1">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=400&q=80" alt="Arte 2">
+      <img src="https://images.unsplash.com/photo-1523348837700-038bc03b1e0b?fit=crop&w=400&q=80" alt="Arte 3">
+      <img src="https://images.unsplash.com/photo-1529715472473-0356e0f0b3e7?fit=crop&w=400&q=80" alt="Arte 4">
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Lightbox">
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <h2>Sobre</h2>
+    <p>Yuuxy Arts é um espaço minimalista e conceitual, explorando o abismo da mente e da arte através da literatura, pinturas, mangás e filosofia.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contato</h2>
+    <form>
+      <input type="text" placeholder="Nome" required style="padding:0.5rem;margin:0.5rem 0;width:100%;">
+      <input type="email" placeholder="Email" required style="padding:0.5rem;margin:0.5rem 0;width:100%;">
+      <textarea placeholder="Mensagem" required style="padding:0.5rem;margin:0.5rem 0;width:100%;height:100px;"></textarea>
+      <button type="submit" style="padding:0.7rem 1.5rem;background:#ff6600;color:#fff;border:none;border-radius:4px;cursor:pointer;">Enviar</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Yuuxy Arts. Todos os direitos reservados ∞</p>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+
+    // Lightbox
+    const galleryImages = document.querySelectorAll('.gallery img');
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+      });
+    });
+
+    function closeLightbox() { lightbox.style.display = 'none'; }
+
+    // Smooth scroll
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+
+</body>
+</html>
